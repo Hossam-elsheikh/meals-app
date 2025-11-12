@@ -9,20 +9,30 @@ class MealScreen extends ConsumerWidget {
   final Meal meal;
 
   @override
-  Widget build(BuildContext context,WidgetRef ref) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    final favoriteMeals = ref.watch(favMeals);
+    final isFav = favoriteMeals.contains(meal);
     return Scaffold(
       appBar: AppBar(
         title: Text(meal.title),
         actions: [
           IconButton(
             onPressed: () {
-              final wasAdded = ref.read(favMeals.notifier).toggleMealsFavStatus(meal);
+              final wasAdded = ref
+                  .read(favMeals.notifier)
+                  .toggleMealsFavStatus(meal);
               ScaffoldMessenger.of(context).clearSnackBars();
-    ScaffoldMessenger.of(
-      context,
-    ).showSnackBar(SnackBar(content: Text(wasAdded ? 'Meal added as a favorites.' :'Meal removed from favorites!')));
+              ScaffoldMessenger.of(context).showSnackBar(
+                SnackBar(
+                  content: Text(
+                    wasAdded
+                        ? 'Meal added as a favorites.'
+                        : 'Meal removed from favorites!',
+                  ),
+                ),
+              );
             },
-            icon: Icon(Icons.star),
+            icon: isFav ? Icon(Icons.star) : Icon(Icons.star_border),
           ),
         ],
       ),
