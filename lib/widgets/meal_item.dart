@@ -35,15 +35,21 @@ class MealItem extends StatelessWidget {
       clipBehavior: Clip.hardEdge, // removes any content out of the card
       elevation: 2,
       child: InkWell(
-        onTap: ()=> _selectMeal(context),
+        onTap: () => _selectMeal(context),
         child: Stack(
           children: [
-            FadeInImage(
-              placeholder: MemoryImage(kTransparentImage),
-              image: NetworkImage(meal.imageUrl),
-              fit: BoxFit.cover,
-              height: 200,
-              width: double.infinity,
+            // hero widget used to animate widgets across different screens
+            // this is the source or the first screen
+            Hero(
+              tag: meal
+                  .id, // should be unique per widget, used in the target or the second screen
+              child: FadeInImage(
+                placeholder: MemoryImage(kTransparentImage),
+                image: NetworkImage(meal.imageUrl),
+                fit: BoxFit.cover,
+                height: 200,
+                width: double.infinity,
+              ),
             ),
             Positioned(
               bottom: 0,

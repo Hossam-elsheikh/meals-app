@@ -32,18 +32,37 @@ class MealScreen extends ConsumerWidget {
                 ),
               );
             },
-            icon: isFav ? Icon(Icons.star) : Icon(Icons.star_border),
+            // implicit animations are fully managed by flutter, start it when child changes
+            icon: AnimatedSwitcher(
+              duration: Duration(milliseconds: 300),
+              transitionBuilder: (child, animation) => RotationTransition(
+                // turns: animation, // usually ugly
+                // you can use tween in implicit animation as well
+                turns: Tween(begin: 0.95, end: 1.0).animate(
+                  animation,
+                ), // ensure using double format 1.0 or set Tween<double>
+                child: child,
+              ), // here we select the animation type
+              child: Icon(
+                isFav ? Icons.star : Icons.star_border,
+                key: ValueKey(isFav),
+              ), // you should add key to differentiate between the 2 widgets to run the animation
+            ),
           ),
         ],
       ),
       body: SingleChildScrollView(
         child: Column(
           children: [
-            Image.network(
-              meal.imageUrl,
-              height: 300,
-              width: double.infinity,
-              fit: BoxFit.cover,
+            // this is the target or second screen > the first is meal_item.dart
+            Hero(
+              tag: meal.id, // the same tag as the first screen
+              child: Image.network(
+                meal.imageUrl,
+                height: 300,
+                width: double.infinity,
+                fit: BoxFit.cover,
+              ),
             ),
             Text(
               'Ingredients',
